@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garden plot booking wireframes</title>
+<style>
+:root { --ink:#222; --mut:#777; --line:#bbb; --soft:#f2f2f2; --hi:#fff6c8; }
+* { box-sizing: border-box; }
+body { margin:0; font:14px/1.45 system-ui, sans-serif; color:var(--ink); background:#e9e9e9; }
+nav.screens { position:sticky; top:0; z-index:5; background:#333; color:#fff; padding:8px 16px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+nav.screens b { margin-right:8px; }
+nav.screens button { background:#555; color:#fff; border:0; padding:5px 10px; border-radius:4px; cursor:pointer; font:inherit; }
+nav.screens button[aria-pressed=true] { background:#fff; color:#222; }
+nav.screens .keyhint { margin-left:auto; color:#aaa; font-size:12px; }
+.frame { max-width:1080px; margin:16px auto; background:#fff; border:2px solid #999; min-height:560px; }
+.screen { display:none; } .screen.on { display:block; }
+[data-go] { cursor:pointer; }
+.bar { display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--soft); }
+.bar .sp { flex:1; }
+.box { border:1px dashed var(--line); padding:10px; border-radius:4px; }
+.btn { display:inline-block; border:1.5px solid #555; padding:4px 10px; border-radius:4px; background:#fff; font-size:13px; }
+.btn.pri { background:#333; color:#fff; border-color:#333; }
+.seg { display:inline-flex; border:1.5px solid #555; border-radius:4px; overflow:hidden; }
+.seg span { padding:4px 12px; font-size:13px; } .seg span.on { background:#333; color:#fff; }
+.pill { display:inline-block; font-size:11px; border:1px solid #888; border-radius:10px; padding:0 7px; color:#444; white-space:nowrap; }
+.pill.dark { background:#555; color:#fff; border-color:#555; }
+.mut { color:var(--mut); } .sm { font-size:12px; }
+mark { background:var(--hi); }
+h1 { font-size:20px; margin:0; } h2 { font-size:16px; margin:0 0 8px; } h3 { font-size:14px; margin:14px 0 6px; }
+p { margin:0 0 8px; }
+.lines div { height:9px; background:#ddd; margin:7px 0; border-radius:2px; }
+.lines div:nth-child(3n) { width:82%; } .lines div:nth-child(4n) { width:64%; }
+/* list */
+.filters { padding:12px 16px 0; display:flex; gap:8px; align-items:center; }
+.list { padding:16px; display:grid; gap:8px; }
+.row { display:grid; grid-template-columns:1fr 90px 120px 150px; gap:12px; align-items:center; border:1px solid var(--line); padding:10px 12px; border-radius:4px; }
+/* detail */
+.split { display:grid; grid-template-columns:1fr 300px; min-height:480px; }
+.main { padding:24px 32px; border-right:1px solid var(--line); }
+.side { padding:16px; background:#fafafa; display:flex; flex-direction:column; gap:10px; }
+.photo { height:180px; border:1px dashed var(--line); border-radius:4px; display:flex; align-items:center; justify-content:center; color:var(--mut); }
+.facts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0; }
+.facts div { border:1px solid var(--line); border-radius:4px; padding:8px; font-size:12px; }
+/* booking */
+.center { max-width:620px; margin:28px auto; padding:0 16px; }
+.field { margin:10px 0; } .field label { display:block; font-size:12px; color:var(--mut); margin-bottom:3px; }
+.cal { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; font-size:12px; text-align:center; }
+.cal span { border:1px solid var(--line); padding:6px 0; border-radius:3px; } .cal span.on { background:#333; color:#fff; } .cal span.x { color:#bbb; border-style:dashed; }
+.tick { font-size:40px; text-align:center; margin:8px 0; }
+</style>
+</head>
+<body>
+<nav class="screens" aria-label="Screens">
+  <b>Wireframes</b>
+  <button data-s="s1" aria-pressed="true">1 Plots</button>
+  <button data-s="s2" aria-pressed="false">2 Plot</button>
+  <button data-s="s3" aria-pressed="false">3 Book</button>
+  <button data-s="s4" aria-pressed="false">4 Booked</button>
+  <span class="keyhint">⌥← ⌥→ page</span>
+</nav>
+
+<div class="frame">
+
+<!-- 1. Plot list -->
+<section class="screen on" id="s1">
+  <div class="bar"><b>Elm Street Community Garden</b><span class="sp"></span><span class="sm mut">Alice Smith</span></div>
+  <div class="filters"><span class="seg"><span class="on">Free now (4)</span><span>All 18</span></span><span class="btn">Raised beds only</span><span class="btn">Near the tap</span></div>
+  <div class="list">
+    <div class="row" data-go="s2"><div><b>Plot 7 · Sunny corner</b><div class="sm mut">3 × 4 m · south-facing · tap 10 m</div></div><span class="pill">Free</span><span class="sm">£40 / season</span><span class="sm mut">2 people waiting</span></div>
+    <div class="row"><div><b>Plot 3 · Raised bed by the shed</b><div class="sm mut">1.2 × 3 m · step-free</div></div><span class="pill">Free</span><span class="sm">£25 / season</span><span class="sm mut">—</span></div>
+    <div class="row"><div><b>Plot 12 · Under the apple tree</b><div class="sm mut">3 × 3 m · part shade</div></div><span class="pill dark">Taken</span><span class="sm">£35 / season</span><span class="sm mut">free from 1 April</span></div>
+    <div class="row"><div><b>Plot 15 · Herb strip</b><div class="sm mut">1 × 5 m · by the path</div></div><span class="pill">Free</span><span class="sm">£20 / season</span><span class="sm mut">—</span></div>
+    <p class="mut sm">… 14 more</p>
+  </div>
+</section>
+
+<!-- 2. Plot detail -->
+<section class="screen" id="s2">
+  <div class="bar"><span class="btn" data-go="s1">← Plots</span><b>Plot 7 · Sunny corner</b><span class="pill">Free</span><span class="sp"></span><span class="btn pri" data-go="s3">Book this plot →</span></div>
+  <div class="split">
+    <div class="main">
+      <div class="photo">[ photo of the plot ]</div>
+      <div class="facts"><div><b>Size</b><br>3 × 4 m</div><div><b>Sun</b><br>full, south-facing</div><div><b>Water</b><br>tap 10 m away</div></div>
+      <h3>What the last gardener grew</h3>
+      <p>Tomatoes and courgettes; <mark>the soil was limed in October</mark>.</p>
+      <div class="lines"><div></div><div></div><div></div></div>
+      <h3>Rules for this plot</h3>
+      <div class="lines"><div></div><div></div></div>
+    </div>
+    <div class="side">
+      <b>Neighbours</b>
+      <div class="box sm">Plot 6 · Bob Jones<br>Plot 8 · free</div>
+      <b>Questions</b>
+      <div class="box sm">[ Ask the garden coordinator… ]</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Booking -->
+<section class="screen" id="s3">
+  <div class="bar"><span class="btn" data-go="s2">← Plot 7</span><b>Book Plot 7</b><span class="sp"></span></div>
+  <div class="center">
+    <h2>Choose your season</h2>
+    <div class="field"><label>Start date</label>
+      <div class="cal"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+        <span class="x">24</span><span class="x">25</span><span>26</span><span>27</span><span>28</span><span class="on">1</span><span>2</span></div></div>
+    <div class="field"><label>Length</label><span class="seg"><span>Spring only</span><span class="on">Full season</span></span></div>
+    <div class="field"><label>Share with</label><div class="box sm mut">[ Add a co-gardener by email ]</div></div>
+    <div class="box sm" style="margin-top:12px"><b>£40</b> for 1 March–31 October · paid at the garden shed or by card</div>
+    <p style="margin-top:14px"><span class="btn pri" data-go="s4">Confirm booking</span> <span class="btn" data-go="s2">Cancel</span></p>
+  </div>
+</section>
+
+<!-- 4. Confirmation -->
+<section class="screen" id="s4">
+  <div class="bar"><b>Elm Street Community Garden</b><span class="sp"></span><span class="sm mut">Alice Smith</span></div>
+  <div class="center">
+    <div class="tick">✓</div>
+    <h2 style="text-align:center">Plot 7 is yours from 1 March</h2>
+    <div class="box sm"><b>Next steps</b><ol><li>Collect the shed key from Bob on Saturday</li><li>Pay £40 by 1 March</li><li>Join the Sunday watering rota</li></ol></div>
+    <p style="margin-top:14px;text-align:center"><span class="btn" data-go="s1">Back to plots</span> <span class="btn">Add to calendar</span></p>
+  </div>
+</section>
+
+</div>
+<script>
+function go(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === id));
+  scrollTo(0, 0);
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-go], nav button");
+  if (t) go(t.dataset.go || t.dataset.s);
+});
+// ⌥← / ⌥→ page through the screens in top-bar order (not while typing in a field).
+document.addEventListener("keydown", e => {
+  if (!e.altKey || e.metaKey || e.ctrlKey || !["ArrowLeft", "ArrowRight"].includes(e.key) || e.target.closest("input, textarea, [contenteditable]")) return;
+  const ids = [...document.querySelectorAll("nav button[data-s]")].map(b => b.dataset.s);
+  const i = ids.indexOf(document.querySelector(".screen.on")?.id);
+  go(ids[(i + (e.key === "ArrowRight" ? 1 : -1) + ids.length) % ids.length]);
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
